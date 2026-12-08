@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <!-- ==========================================================================
+       PENGATURAN DASAR DOKUMEN, SEO, GOOGLE FONTS & BOOTSTRAP 5.3 CDN
+       ========================================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio Resmi Elvaria Ribka — Siswi SMKN 1 Blitar Jurusan TJKT & Anggota Paskibra.">
+  <title>ELVARIA RIBKA — Portfolio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Judul) & Inter (Teks Isi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Framework Bootstrap 5.3 CSS & Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- ==========================================================================
+       BAGIAN 1 DARI 3: STYLING CSS (PALET ABU TUA & PUTIH + KOMPONEN KUSTOM)
+       ========================================================================== -->
+  <style>
+    /* 1.1 Variabel Warna Utama (Palet Abu Tua / Charcoal & Putih) */
+    :root {
+      --bs-dark: #25282e;
+      --bs-dark-rgb: 37, 40, 46;
+      --charcoal-950: #1a1d21;
+      --charcoal-900: #1f2328;
+      --charcoal-800: #25282e;
+      --charcoal-750: #2b3035;
+      --charcoal-700: #343a40;
+      --charcoal-600: #495057;
+      --slate-muted: #6c757d;
+      --off-white: #f4f5f7;
+      --surface-white: #ffffff;
+      --border-subtle: rgba(37, 40, 46, 0.12);
+    }
+
+    /* 1.2 Pengaturan Dasar Halaman & Tipografi */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--charcoal-800);
+      background-color: var(--surface-white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .navbar-brand, .display-font {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* 1.3 Navbar Sticky & Tombol Pengalih 2 Bahasa (ID / EN) */
+    .navbar-custom {
+      background-color: rgba(37, 40, 46, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .navbar-custom .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    .navbar-custom .nav-link {
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.5rem;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .navbar-custom .nav-link:hover,
+    .navbar-custom .nav-link.active {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .lang-switcher {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 50rem;
+      padding: 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background-color: #ffffff;
+      color: var(--charcoal-900);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 1.4 Hero Section (Kiri: Foto Profil | Kanan: Selamat Datang & Nama) */
+    .hero-section {
+      background: linear-gradient(135deg, var(--charcoal-800) 0%, var(--charcoal-750) 60%, var(--charcoal-700) 100%);
+      color: #ffffff;
+      position: relative;
+      padding-top: 5.5rem;
+      padding-bottom: 5.5rem;
+      border-bottom: 4px solid #ffffff;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .profile-frame {
+      position: relative;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .profile-frame::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 1.75rem;
+      transform: rotate(-3deg);
+      transition: transform 0.35s ease;
+    }
+
+    .profile-frame:hover::before {
+      transform: rotate(0deg);
+    }
+
+    .profile-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 1.5rem;
+      border: 5px solid #ffffff;
+      background-color: var(--charcoal-600);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .welcome-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      padding: 0.45rem 1.1rem;
+      border-radius: 50rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* 1.5 Judul Tiap Bagian & Kartu Tentang Saya */
+    .section-padding {
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 50rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-dark {
+      background-color: rgba(52, 58, 64, 0.1);
+      color: var(--charcoal-700);
+    }
+
+    .tag-light {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .divider-bar {
+      width: 56px;
+      height: 4px;
+      border-radius: 2px;
+      margin-top: 0.75rem;
+    }
+
+    .about-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--charcoal-700);
+      border-radius: 1rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(37, 40, 46, 0.08);
+    }
+
+    .icon-box-dark {
+      width: 52px;
+      height: 52px;
+      border-radius: 0.85rem;
+      background-color: var(--charcoal-800);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    /* 1.6 Bagian Projek (Aplikasi Kasir & Sistem Database) */
+    .projects-section {
+      background-color: var(--off-white);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .project-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(37, 40, 46, 0.12);
+    }
+
+    .project-img-wrapper {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--charcoal-700);
+      aspect-ratio: 16 / 10;
+    }
+
+    .project-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .project-card:hover .project-img-wrapper img {
+      transform: scale(1.04);
+    }
+
+    /* 1.7 Bagian Keahlian (Abu Tua & Putih — Tanpa Persentase) */
+    .skills-section {
+      background-color: var(--charcoal-750);
+      color: #ffffff;
+    }
+
+    .skill-group-card {
+      background-color: #ffffff;
+      color: var(--charcoal-800);
+      border-radius: 1.25rem;
+      border: none;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .skill-pill-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background-color: var(--off-white);
+      border: 1px solid rgba(52, 58, 64, 0.1);
+      border-radius: 0.85rem;
+      font-weight: 600;
+      color: var(--charcoal-800);
+      transition: all 0.2s ease;
+    }
+
+    .skill-pill-item:hover {
+      background-color: var(--charcoal-800);
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+
+    .skill-pill-item:hover i {
+      color: #ffffff !important;
+    }
+
+    /* 1.8 Bagian Sertifikat (Utama & 11 Sertifikat Lomba Paskibra) */
+    .cert-filter-btn {
+      border-radius: 50rem;
+      font-weight: 600;
+      padding: 0.55rem 1.25rem;
+      border: 1.5px solid var(--charcoal-700);
+      color: var(--charcoal-700);
+      background-color: #ffffff;
+      transition: all 0.2s ease;
+    }
+
+    .cert-filter-btn:hover,
+    .cert-filter-btn.active {
+      background-color: var(--charcoal-800);
+      border-color: var(--charcoal-800);
+      color: #ffffff;
+    }
+
+    .cert-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--charcoal-700);
+      box-shadow: 0 12px 24px rgba(37, 40, 46, 0.1);
+    }
+
+    .cert-thumb-box {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background-color: var(--off-white);
+      overflow: hidden;
+    }
+
+    .cert-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .cert-card:hover .cert-thumb-box img {
+      transform: scale(1.05);
+    }
+
+    .cert-zoom-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(31, 35, 40, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .cert-card:hover .cert-zoom-overlay {
+      opacity: 1;
+    }
+
+    .main-cert-card {
+      background: linear-gradient(180deg, #ffffff 0%, var(--off-white) 100%);
+      border: 2px solid var(--charcoal-700);
+      border-radius: 1.25rem;
+    }
+
+    /* 1.9 Bagian Kontak / Footer & Tombol Kustom */
+    .contact-footer {
+      background-color: var(--charcoal-900);
+      color: #ffffff;
+    }
+
+    .contact-box {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 1.15rem;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .contact-box:hover {
+      background-color: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-charcoal {
+      background-color: var(--charcoal-800);
+      border-color: var(--charcoal-800);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      padding: 0.65rem 1.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-charcoal:hover {
+      background-color: var(--charcoal-950);
+      border-color: var(--charcoal-950);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-white-solid {
+      background-color: #ffffff;
+      border-color: #ffffff;
+      color: var(--charcoal-900);
+      font-weight: 700;
+      border-radius: 0.75rem;
+      padding: 0.7rem 1.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-white-solid:hover {
+      background-color: var(--off-white);
+      color: var(--charcoal-950);
+      transform: translateY(-2px);
+    }
+  </style>
+
+  <!-- ==========================================================================
+       HANDLER FALLBACK GAMBAR (Dimuat di <head> agar siap sebelum <img> dirender)
+       ========================================================================== -->
+  <script>
+    function encodeSvg(svgString) {
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgString.trim());
+    }
+
+    /* Fallback jika foto profil lokal tidak ditemukan */
+    function handleProfileFallback(imgElement) {
+      imgElement.onerror = null;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#343a40"/>
+              <stop offset="100%" stop-color="#1f2328"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="500" fill="url(#g)"/>
+          <circle cx="250" cy="195" r="78" fill="#495057" stroke="#ffffff" stroke-width="4" stroke-opacity="0.35"/>
+          <path d="M125 430 C125 335, 375 335, 375 430" fill="#495057" stroke="#ffffff" stroke-width="4" stroke-opacity="0.35"/>
+          <text x="250" y="212" font-family="sans-serif" font-size="54" font-weight="bold" fill="#ffffff" text-anchor="middle">ER</text>
+          <rect x="135" y="445" width="230" height="32" rx="16" fill="#ffffff" fill-opacity="0.15"/>
+          <text x="250" y="466" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">ELVARIA RIBKA</text>
+        </svg>`;
+      imgElement.src = encodeSvg(svg);
+    }
+
+    /* Fallback jika gambar projek lokal tidak ditemukan */
+    function handleProjectFallback(imgElement, type, label) {
+      imgElement.onerror = null;
+      const isKasir = type === 'kasir';
+      const iconPath = isKasir
+        ? '<rect x="260" y="130" width="280" height="170" rx="16" fill="none" stroke="#ffffff" stroke-width="6"/><line x1="260" y1="185" x2="540" y2="185" stroke="#ffffff" stroke-width="5"/><circle cx="315" cy="240" r="14" fill="#ffffff"/><circle cx="365" cy="240" r="14" fill="#ffffff"/><rect x="425" y="224" width="75" height="32" rx="6" fill="#ffffff"/>'
+        : '<ellipse cx="400" cy="145" rx="115" ry="32" fill="none" stroke="#ffffff" stroke-width="6"/><path d="M285 145 v65 c0 18 230 18 230 0 v-65" fill="none" stroke="#ffffff" stroke-width="6"/><path d="M285 210 v65 c0 18 230 18 230 0 v-65" fill="none" stroke="#ffffff" stroke-width="6"/>';
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <rect width="800" height="500" fill="#2b3035"/>
+          <rect x="24" y="24" width="752" height="452" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="10 8"/>
+          ${iconPath}
+          <text x="400" y="355" font-family="sans-serif" font-size="28" font-weight="bold" fill="#ffffff" text-anchor="middle">${label}</text>
+          <text x="400" y="392" font-family="sans-serif" font-size="18" fill="#adb5bd" text-anchor="middle">ELVARIA RIBKA &bull; TJKT</text>
+        </svg>`;
+      imgElement.src = encodeSvg(svg);
+    }
+
+    /* Fallback jika gambar sertifikat lokal tidak ditemukan */
+    function handleCertFallback(imgElement, titleText) {
+      imgElement.onerror = null;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+          <rect width="600" height="450" fill="#f4f5f7"/>
+          <rect x="22" y="22" width="556" height="406" rx="14" fill="#ffffff" stroke="#343a40" stroke-width="3"/>
+          <rect x="34" y="34" width="532" height="382" rx="10" fill="none" stroke="#6c757d" stroke-width="1.5" stroke-dasharray="6 6"/>
+          <circle cx="300" cy="145" r="42" fill="#25282e"/>
+          <path d="M285 178 L275 225 L300 210 L325 225 L315 178" fill="#495057"/>
+          <text x="300" y="153" font-family="sans-serif" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">&#9733;</text>
+          <text x="300" y="275" font-family="sans-serif" font-size="22" font-weight="bold" fill="#25282e" text-anchor="middle">${titleText}</text>
+          <rect x="205" y="298" width="190" height="30" rx="15" fill="#e9ecef"/>
+          <text x="300" y="318" font-family="sans-serif" font-size="14" font-weight="bold" fill="#343a40" text-anchor="middle">SMKN 1 BLITAR</text>
+        </svg>`;
+      imgElement.src = encodeSvg(svg);
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       BAGIAN 2 DARI 3: STRUKTUR HTML (KOMPONEN BOOTSTRAP 5.3)
+       ========================================================================== -->
+
+  <!-- 2.1 STICKY NAVBAR + PENGALIH 2 BAHASA (ID / EN) -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+        <span class="bg-white text-dark rounded-2 px-2 py-1 fw-bolder" style="font-size: 0.85rem;">ER</span>
+        <span>ELVARIA RIBKA</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <div class="lang-switcher" role="group" aria-label="Pengalih Bahasa">
+          <button type="button" class="lang-btn active" id="btn-lang-id" onclick="setLanguage('id')">ID</button>
+          <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">EN</button>
+        </div>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Buka Navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="mainNavbar">
+        <ul class="navbar-nav ms-auto me-lg-3 my-2 my-lg-0 gap-1">
+          <li class="nav-item">
+            <a class="nav-link" href="#about" data-i18n="nav_about">Tentang Saya</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#projects" data-i18n="nav_projects">Projek</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#skills" data-i18n="nav_skills">Keahlian</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#certificates" data-i18n="nav_certs">Sertifikat</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact" data-i18n="nav_contact">Kontak</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2.2 HERO SECTION (Kiri: Foto Profil | Kanan: Selamat Datang & ELVARIA RIBKA) -->
+  <header id="top" class="hero-section">
+    <div class="hero-pattern"></div>
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <!-- Sebelah Kiri: Foto Profil -->
+        <div class="col-lg-5 text-center">
+          <div class="profile-frame">
+            <img
+              src="pp.jpeg"
+              alt="Foto Profil Elvaria Ribka"
+              class="profile-img"
+              onerror="handleProfileFallback(this)"
+            >
+          </div>
+        </div>
+
+        <!-- Sebelah Kanan: Selamat Datang & Nama -->
+        <div class="col-lg-7 text-center text-lg-start">
+          <div class="welcome-pill mb-3">
+            <i class="bi bi-stars"></i>
+            <span data-i18n="hero_welcome">Selamat Datang di Portofolio Saya</span>
+          </div>
+
+          <h1 class="display-4 fw-extrabold text-white mb-3">
+            ELVARIA RIBKA
+          </h1>
+
+          <p class="lead text-white-50 mb-4 fw-medium" data-i18n="hero_subtitle">
+            Siswi SMKN 1 Blitar &bull; Teknik Jaringan Komputer dan Telekomunikasi (TJKT) &amp; Paskibra
+          </p>
+
+          <p class="text-light opacity-75 mb-4 mx-auto mx-lg-0" style="max-width: 580px;" data-i18n="hero_intro">
+            Menggabungkan ketelitian teknis di bidang infrastruktur jaringan dan pengembangan sistem informasi dengan kedisiplinan tinggi sebagai anggota Paskibra yang aktif berkompetisi.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+            <a href="#projects" class="btn btn-white-solid d-inline-flex align-items-center gap-2">
+              <i class="bi bi-folder2-open"></i>
+              <span data-i18n="hero_btn_projects">Lihat Projek</span>
+            </a>
+            <a href="#contact" class="btn btn-outline-light rounded-3 px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+              <i class="bi bi-envelope"></i>
+              <span data-i18n="hero_btn_contact">Hubungi Saya</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2.3 ABOUT ME SECTION (Siswi SMKN 1 Blitar TJKT & Paskibra Aktif Lomba) -->
+    <section id="about" class="section-padding bg-white">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-lg-8">
+            <span class="section-tag tag-dark" data-i18n="about_tag">Profil Singkat</span>
+            <h2 class="fw-bold display-6 text-dark" data-i18n="about_title">Tentang Saya</h2>
+            <div class="divider-bar bg-dark mx-auto"></div>
+          </div>
+        </div>
+
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <div class="p-4 p-md-5 rounded-4 bg-light border">
+              <h3 class="h4 fw-bold mb-3 text-dark" data-i18n="about_heading">
+                Siswi SMKN 1 Blitar — Jurusan TJKT &amp; Anggota Paskibra
+              </h3>
+              <p class="text-secondary lh-lg mb-3" data-i18n="about_p1">
+                Halo! Saya <strong>Elvaria Ribka</strong>, siswi aktif di <strong>SMKN 1 Blitar</strong> yang menempuh pendidikan pada kompetensi keahlian <strong>Teknik Jaringan Komputer dan Telekomunikasi (TJKT)</strong>. Saya memiliki ketertarikan besar pada perancangan sistem database, pengelolaan perangkat lunak kasir, serta teknologi jaringan komputer.
+              </p>
+              <p class="text-secondary lh-lg mb-0" data-i18n="about_p2">
+                Di luar kegiatan akademik, saya juga merupakan anggota <strong>Paskibra</strong> yang aktif berlatih dan telah banyak mengikuti berbagai perlombaan baris-berbaris maupun kompetisi Paskibra. Pengalaman ini membentuk karakter saya menjadi pribadi yang disiplin, tangguh, dan mampu bekerja sama secara solid dalam tim.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="d-flex flex-column gap-4">
+              <div class="about-card p-4 shadow-sm">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="icon-box-dark">
+                    <i class="bi bi-pc-display-horizontal"></i>
+                  </div>
+                  <div>
+                    <h4 class="h5 fw-bold mb-1 text-dark" data-i18n="about_card1_title">
+                      Akademik &amp; Teknologi (TJKT)
+                    </h4>
+                    <p class="text-muted small mb-2 fw-semibold">SMKN 1 Blitar</p>
+                    <p class="text-secondary mb-0 small lh-base" data-i18n="about_card1_desc">
+                      Mempelajari administrasi jaringan komputer, instalasi infrastruktur telekomunikasi, pengelolaan basis data relasional, serta pembuatan aplikasi kasir terstruktur.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="about-card p-4 shadow-sm">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="icon-box-dark">
+                    <i class="bi bi-trophy-fill"></i>
+                  </div>
+                  <div>
+                    <h4 class="h5 fw-bold mb-1 text-dark" data-i18n="about_card2_title">
+                      Organisasi &amp; Prestasi Paskibra
+                    </h4>
+                    <p class="text-muted small mb-2 fw-semibold" data-i18n="about_card2_sub">Aktif Mengikuti Perlombaan</p>
+                    <p class="text-secondary mb-0 small lh-base" data-i18n="about_card2_desc">
+                      Berpengalaman mengikuti berbagai kejuaraan dan perlombaan Paskibra tingkat sekolah hingga daerah, melatih kepemimpinan, fokus, dan ketahanan mental di bawah tekanan.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.4 PROJEK SAYA SECTION (Aplikasi Kasir & Sistem Database) -->
+    <section id="projects" class="section-padding projects-section">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-lg-8">
+            <span class="section-tag tag-dark" data-i18n="proj_tag">Karya &amp; Implementasi</span>
+            <h2 class="fw-bold display-6 text-dark" data-i18n="proj_title">Projek Saya</h2>
+            <div class="divider-bar bg-dark mx-auto"></div>
+            <p class="text-secondary mt-3 mb-0" data-i18n="proj_subtitle">
+              Beberapa projek sistem informasi dan pengelolaan data yang telah saya kembangkan selama menempuh pendidikan di jurusan TJKT.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Projek 1: Sistem Aplikasi Kasir -->
+          <div class="col-md-6">
+            <article class="card project-card h-100 border-0 shadow-sm">
+              <div class="project-img-wrapper">
+                <img
+                  src="kasir.jpeg"
+                  alt="Projek Aplikasi Kasir"
+                  class="card-img-top"
+                  id="img-proj-kasir"
+                  onerror="handleProjectFallback(this, 'kasir', 'APLIKASI KASIR')"
+                >
+              </div>
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="badge bg-dark text-white rounded-pill px-3 py-2">Point of Sale (POS)</span>
+                </div>
+                <h3 class="card-title h4 fw-bold text-dark mt-1" data-i18n="proj1_title">Sistem Aplikasi Kasir</h3>
+                <p class="card-text text-secondary flex-grow-1 mb-4" data-i18n="proj1_desc">
+                  Aplikasi pencatatan transaksi penjualan barang secara cepat dan akurat. Dilengkapi fitur perhitungan total otomatis, manajemen stok produk, pencetakan struk pembayaran, serta rekap laporan transaksi harian.
+                </p>
+                <div class="d-flex align-items-center justify-content-between pt-3 border-top">
+                  <div class="d-flex gap-2 flex-wrap">
+                    <span class="badge bg-light text-dark border">Transaksi</span>
+                    <span class="badge bg-light text-dark border">Inventori</span>
+                    <span class="badge bg-light text-dark border">Laporan</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-dark btn-sm rounded-3 px-3 py-2 d-inline-flex align-items-center gap-1"
+                    onclick="openProjectModal('kasir')"
+                  >
+                    <i class="bi bi-arrows-fullscreen"></i>
+                    <span data-i18n="btn_detail">Lihat Detail</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Projek 2: Perancangan & Manajemen Database -->
+          <div class="col-md-6">
+            <article class="card project-card h-100 border-0 shadow-sm">
+              <div class="project-img-wrapper">
+                <img
+                  src="database.jpeg"
+                  alt="Projek Sistem Database"
+                  class="card-img-top"
+                  id="img-proj-database"
+                  onerror="handleProjectFallback(this, 'database', 'SISTEM DATABASE')"
+                >
+              </div>
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="badge bg-secondary text-white rounded-pill px-3 py-2">Database Management</span>
+                </div>
+                <h3 class="card-title h4 fw-bold text-dark mt-1" data-i18n="proj2_title">Perancangan &amp; Manajemen Database</h3>
+                <p class="card-text text-secondary flex-grow-1 mb-4" data-i18n="proj2_desc">
+                  Perancangan struktur basis data relasional (ERD &amp; Normalisasi tabel), pengelolaan data terstruktur menggunakan perintah SQL (CRUD &amp; Relasi antar tabel), serta menjaga integritas dan keamanan penyimpanan data.
+                </p>
+                <div class="d-flex align-items-center justify-content-between pt-3 border-top">
+                  <div class="d-flex gap-2 flex-wrap">
+                    <span class="badge bg-light text-dark border">SQL</span>
+                    <span class="badge bg-light text-dark border">Relasi Tabel</span>
+                    <span class="badge bg-light text-dark border">Struktur Data</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-dark btn-sm rounded-3 px-3 py-2 d-inline-flex align-items-center gap-1"
+                    onclick="openProjectModal('database')"
+                  >
+                    <i class="bi bi-arrows-fullscreen"></i>
+                    <span data-i18n="btn_detail">Lihat Detail</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 KEAHLIAN SAYA SECTION (Tanpa Persentase Persen) -->
+    <section id="skills" class="section-padding skills-section">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-lg-8">
+            <span class="section-tag tag-light" data-i18n="skill_tag">Kompetensi &amp; Karakter</span>
+            <h2 class="fw-bold display-6 text-white" data-i18n="skill_title">Keahlian Saya</h2>
+            <div class="divider-bar bg-white mx-auto"></div>
+            <p class="text-white-50 mt-3 mb-0" data-i18n="skill_subtitle">
+              Kombinasi kemampuan teknis dari jurusan Teknik Jaringan Komputer dan Telekomunikasi serta karakter kepemimpinan dari kegiatan Paskibra.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Kolom 1: Keahlian Teknis (TJKT & IT) -->
+          <div class="col-lg-6">
+            <div class="skill-group-card p-4 p-md-5 h-100">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="icon-box-dark">
+                  <i class="bi bi-hdd-network-fill"></i>
+                </div>
+                <div>
+                  <h3 class="h4 fw-bold mb-0 text-dark" data-i18n="skill_hard_title">Keahlian Teknis (TJKT &amp; IT)</h3>
+                  <small class="text-muted" data-i18n="skill_hard_sub">Kompetensi Jurusan &amp; Pengembangan Sistem</small>
+                </div>
+              </div>
+
+              <div class="d-flex flex-column gap-3">
+                <div class="skill-pill-item">
+                  <i class="bi bi-router-fill fs-5 text-dark"></i>
+                  <span data-i18n="hs_1">Administrasi &amp; Konfigurasi Jaringan Komputer</span>
+                </div>
+                <div class="skill-pill-item">
+                  <i class="bi bi-database-fill-gear fs-5 text-dark"></i>
+                  <span data-i18n="hs_2">Perancangan &amp; Manajemen Database (SQL)</span>
+                </div>
+                <div class="skill-pill-item">
+                  <i class="bi bi-calculator-fill fs-5 text-dark"></i>
+                  <span data-i18n="hs_3">Pengembangan Sistem Aplikasi Kasir</span>
+                </div>
+                <div class="skill-pill-item">
+                  <i class="bi bi-ethernet fs-5 text-dark"></i>
+                  <span data-i18n="hs_4">Instalasi Infrastruktur &amp; Perangkat Telekomunikasi</span>
+                </div>
+                <div class="skill-pill-item">
+                  <i class="bi bi-tools fs-5 text-dark"></i>
+                  <span data-i18n="hs_5">Troubleshooting Hardware &amp; Software</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom 2: Soft Skills & Kepemimpinan (Paskibra) -->
+          <div class="col-lg-6">
+            <div class="skill-group-card p-4 p-md-5 h-100">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="icon-box-dark">
+                  <i class="bi bi-flag-fill"></i>
+                </div>
+                <div>
+                  <h3 class="h4 fw-bold mb-0 text-dark" data-i18n="skill_soft_title">Soft Skills &amp; Kepemimpinan</h3>
+                  <small class="text-muted" data-i18n="skill_soft_sub">Dibentuk melalui Organisasi &amp; Lomba Paskibra</small>
+                </div>
+              </div>
+
+              <div class="d-flex flex-column gap-3">
+                <div class="skill-pill-item">
+                  <i class="bi bi-shield-check fs-5 text-dark"></i>
+                  <span data-i18n="ss_1">Kedisiplinan Tinggi &amp; Tanggung Jawab</span>
+                </div>
+                <div class="skill-pill-item">
+                  <i class="bi bi-people-fill fs-5 text-dark"></i>
+                  <span data-i18n="ss_2">Kerja Sama Tim &amp; Kekompakan (Teamwork)</span>
+                </div>
+                <div class="skill-pill-item">
+                  <i class="bi bi-award-fill fs-5 text-dark"></i>
+                  <span data-i18n="ss_3">Kepemimpinan &amp; Pengambilan Keputusan</span>
+                </div>
+                <div class="skill-pill-item">
+                  <i class="bi bi-lightning-charge-fill fs-5 text-dark"></i>
+                  <span data-i18n="ss_4">Ketahanan Mental &amp; Fokus dalam Kompetisi</span>
+                </div>
+                <div class="skill-pill-item">
+                  <i class="bi bi-clock-history fs-5 text-dark"></i>
+                  <span data-i18n="ss_5">Manajemen Waktu &amp; Komunikasi Efektif</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.6 SERTIFIKAT & PRESTASI SECTION (Sertifikat Utama & 11 Lomba Paskibra) -->
+    <section id="certificates" class="section-padding bg-white">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-4">
+          <div class="col-lg-8">
+            <span class="section-tag tag-dark" data-i18n="cert_tag">Penghargaan &amp; Pencapaian</span>
+            <h2 class="fw-bold display-6 text-dark" data-i18n="cert_title">Sertifikat &amp; Prestasi</h2>
+            <div class="divider-bar bg-dark mx-auto"></div>
+            <p class="text-secondary mt-3" data-i18n="cert_subtitle">
+              Dokumentasi sertifikat kompetensi serta 11 sertifikat keikutsertaan dan prestasi perlombaan Paskibra. Klik pada gambar untuk memperbesar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tombol Filter Kategori Sertifikat -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" role="group" aria-label="Filter Sertifikat">
+          <button type="button" class="cert-filter-btn active" data-filter="all" onclick="filterCertificates('all', this)">
+            <span data-i18n="cert_filter_all">Semua Sertifikat (12)</span>
+          </button>
+          <button type="button" class="cert-filter-btn" data-filter="utama" onclick="filterCertificates('utama', this)">
+            <span data-i18n="cert_filter_main">Sertifikat Utama (1)</span>
+          </button>
+          <button type="button" class="cert-filter-btn" data-filter="paskibra" onclick="filterCertificates('paskibra', this)">
+            <span data-i18n="cert_filter_paski">Lomba Paskibra (11)</span>
+          </button>
+        </div>
+
+        <!-- Sub-Bagian A: Sertifikat Utama -->
+        <div id="cert-group-utama" class="mb-5">
+          <div class="main-cert-card p-3 p-md-4 shadow-sm">
+            <div class="row align-items-center g-4">
+              <div class="col-md-5">
+                <div
+                  class="cert-card border-0 shadow-sm"
+                  onclick="openCertModal('sertif.jpeg', getMainCertTitle(), getMainCertDesc())"
+                >
+                  <div class="cert-thumb-box">
+                    <img
+                      src="sertif.jpeg"
+                      alt="Sertifikat Utama Elvaria Ribka"
+                      id="img-cert-utama"
+                      onerror="handleCertFallback(this, 'SERTIFIKAT UTAMA')"
+                    >
+                    <div class="cert-zoom-overlay">
+                      <span class="btn btn-light btn-sm rounded-pill fw-semibold px-3">
+                        <i class="bi bi-zoom-in me-1"></i> <span data-i18n="cert_zoom">Perbesar</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-7">
+                <span class="badge bg-dark text-white rounded-pill px-3 py-2 mb-2">
+                  <i class="bi bi-patch-check-fill me-1"></i>
+                  <span data-i18n="cert_main_badge">Sertifikat Utama</span>
+                </span>
+                <h3 class="h4 fw-bold text-dark mb-2" data-i18n="cert_main_title">
+                  Sertifikat Kompetensi &amp; Penghargaan Utama
+                </h3>
+                <p class="text-secondary mb-3" data-i18n="cert_main_desc">
+                  Bukti pencapaian dan kualifikasi resmi yang diraih selama menempuh pendidikan di SMKN 1 Blitar. Menampilkan dedikasi dalam penguasaan materi kejuruan maupun kegiatan pengembangan diri.
+                </p>
+                <div class="d-flex align-items-center gap-3">
+                  <button
+                    type="button"
+                    class="btn btn-charcoal btn-sm"
+                    onclick="openCertModal('sertif.jpeg', getMainCertTitle(), getMainCertDesc())"
+                  >
+                    <i class="bi bi-eye me-1"></i>
+                    <span data-i18n="cert_view_full">Lihat Ukuran Penuh</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Bagian B: Galeri 11 Sertifikat Lomba Paskibra -->
+        <div id="cert-group-paskibra">
+          <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+            <h3 class="h5 fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+              <i class="bi bi-trophy text-dark"></i>
+              <span data-i18n="cert_paski_heading">Galeri Sertifikat Lomba Paskibra (11 Sertifikat)</span>
+            </h3>
+          </div>
+
+          <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4" id="paskibra-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2.7 KONTAK & FOOTER SECTION (Instagram Pribadi & Email) -->
+  <footer id="contact" class="contact-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-7">
+          <span class="section-tag tag-light" data-i18n="contact_tag">Mari Terhubung</span>
+          <h2 class="fw-bold display-6 text-white" data-i18n="contact_title">Hubungi Saya</h2>
+          <div class="divider-bar bg-white mx-auto"></div>
+          <p class="text-white-50 mt-3 mb-0" data-i18n="contact_subtitle">
+            Tertarik berdiskusi seputar projek IT, jaringan komputer, atau kolaborasi kegiatan? Silakan hubungi saya melalui Instagram pribadi atau alamat email di bawah ini.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 justify-content-center mb-5">
+        <!-- Kartu Kontak 1: Instagram Pribadi -->
+        <div class="col-md-5">
+          <a
+            href="https://www.instagram.com/anotherriiel?gwpx=NzZhYWlxNm1taHVu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-decoration-none text-white d-block h-100"
+          >
+            <div class="contact-box p-4 h-100 d-flex align-items-center gap-3">
+              <div class="bg-white text-dark rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 54px; height: 54px;">
+                <i class="bi bi-instagram fs-3"></i>
+              </div>
+              <div class="overflow-hidden">
+                <div class="small text-white-50 fw-semibold" data-i18n="contact_ig_label">Instagram Pribadi</div>
+                <div class="h5 fw-bold mb-1 text-white text-truncate">@anotherriiel</div>
+                <div class="small text-light opacity-75">
+                  <span data-i18n="contact_ig_cta">Kunjungi Profil Instagram</span>
+                  <i class="bi bi-box-arrow-up-right ms-1"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Kartu Kontak 2: Email Resmi -->
+        <div class="col-md-5">
+          <div class="contact-box p-4 h-100 d-flex align-items-center justify-content-between gap-3">
+            <a href="mailto:rbkaelv44@gmail.com" class="text-decoration-none text-white d-flex align-items-center gap-3 overflow-hidden">
+              <div class="bg-white text-dark rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 54px; height: 54px;">
+                <i class="bi bi-envelope-fill fs-3"></i>
+              </div>
+              <div class="overflow-hidden">
+                <div class="small text-white-50 fw-semibold" data-i18n="contact_email_label">Email Resmi</div>
+                <div class="h6 fw-bold mb-1 text-white text-truncate">rbkaelv44@gmail.com</div>
+                <div class="small text-light opacity-75" data-i18n="contact_email_cta">Kirim Pesan Email</div>
+              </div>
+            </a>
+
+            <button
+              type="button"
+              class="btn btn-outline-light btn-sm rounded-3 flex-shrink-0 px-3 py-2"
+              onclick="copyEmailToClipboard()"
+              id="btn-copy-email"
+              title="Salin Alamat Email"
+            >
+              <i class="bi bi-clipboard me-1"></i>
+              <span data-i18n="btn_copy">Salin</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baris Hak Cipta -->
+      <div class="border-top border-secondary border-opacity-25 pt-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 text-white-50 small">
+        <div>
+          &copy; 2026 <strong class="text-white">ELVARIA RIBKA</strong> &mdash; SMKN 1 Blitar (TJKT &amp; Paskibra).
+        </div>
+        <div data-i18n="footer_rights">
+          Hak Cipta Dilindungi Undang-Undang.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 2.8 MODAL BOOTSTRAP PRATINJAU GAMBAR & TOAST NOTIFIKASI -->
+  <div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+        <div class="modal-header bg-dark text-white border-0">
+          <h5 class="modal-title fw-bold" id="previewModalLabel">Detail Pratinjau</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-0 bg-light text-center">
+          <img id="modalPreviewImage" src="" alt="Pratinjau Gambar" class="img-fluid w-100" style="max-height: 70vh; object-fit: contain; background: #25282e;">
+          <div class="p-4 text-start bg-white">
+            <p id="modalPreviewDesc" class="text-secondary mb-0"></p>
+          </div>
+        </div>
+        <div class="modal-footer bg-white border-top">
+          <button type="button" class="btn btn-charcoal btn-sm" data-bs-dismiss="modal" data-i18n="btn_close">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="copyToast" class="toast align-items-center text-bg-dark border-0 rounded-3 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill text-white"></i>
+          <span id="copyToastText">Email rbkaelv44@gmail.com berhasil disalin!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- ==========================================================================
+       BAGIAN 3 DARI 3: LOGIKA JAVASCRIPT (GALERI PASKIBRA, MODAL & 2 BAHASA)
+       ========================================================================== -->
+  <script>
+    /* 3.1 Render Otomatis 11 Sertifikat Lomba Paskibra (pas1.jpg - pas11.jpg) */
+    let currentLang = 'id';
+
+    function renderPaskibraCertificates() {
+      const grid = document.getElementById('paskibra-grid');
+      if (!grid) return;
+
+      let html = '';
+      for (let i = 1; i <= 11; i++) {
+        const fileName = `pas${i}.jpg`;
+        const title = currentLang === 'id'
+          ? `Sertifikat Lomba Paskibra #${i}`
+          : `Paskibra Competition Certificate #${i}`;
+        const badgeText = currentLang === 'id' ? `Lomba #${i}` : `Comp #${i}`;
+        const zoomText = currentLang === 'id' ? 'Perbesar' : 'Enlarge';
+
+        html += `
+          <div class="col">
+            <div class="cert-card h-100 d-flex flex-column" onclick="openPaskibraModal(${i})">
+              <div class="cert-thumb-box">
+                <img
+                  src="${fileName}"
+                  alt="${title}"
+                  loading="lazy"
+                  onerror="handleCertFallback(this, 'LOMBA PASKIBRA #${i}')"
+                >
+                <div class="cert-zoom-overlay">
+                  <span class="btn btn-light btn-sm rounded-pill fw-semibold px-3">
+                    <i class="bi bi-zoom-in me-1"></i> ${zoomText}
+                  </span>
+                </div>
+              </div>
+              <div class="p-3 d-flex flex-column justify-content-between flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <span class="badge bg-dark text-white rounded-pill" style="font-size: 0.7rem;">${badgeText}</span>
+                </div>
+                <h4 class="h6 fw-bold text-dark mb-0 mt-1">${title}</h4>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    /* 3.2 Filter Kategori Sertifikat (Semua / Utama / Lomba Paskibra) */
+    function filterCertificates(category, btnElement) {
+      document.querySelectorAll('.cert-filter-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      const groupUtama = document.getElementById('cert-group-utama');
+      const groupPaski = document.getElementById('cert-group-paskibra');
+
+      if (category === 'all') {
+        groupUtama.classList.remove('d-none');
+        groupPaski.classList.remove('d-none');
+      } else if (category === 'utama') {
+        groupUtama.classList.remove('d-none');
+        groupPaski.classList.add('d-none');
+      } else if (category === 'paskibra') {
+        groupUtama.classList.add('d-none');
+        groupPaski.classList.remove('d-none');
+      }
+    }
+
+    /* 3.3 Modal Pratinjau Sertifikat & Detail Projek */
+    function getMainCertTitle() {
+      return currentLang === 'id'
+        ? 'Sertifikat Kompetensi & Penghargaan Utama'
+        : 'Main Competency & Achievement Certificate';
+    }
+
+    function getMainCertDesc() {
+      return currentLang === 'id'
+        ? 'Dokumentasi sertifikat utama milik Elvaria Ribka (SMKN 1 Blitar — TJKT).'
+        : 'Official main certificate documentation belonging to Elvaria Ribka (SMKN 1 Blitar — TJKT).';
+    }
+
+    function openCertModal(fileSrc, title, description) {
+      const modalEl = document.getElementById('previewModal');
+      const modalImg = document.getElementById('modalPreviewImage');
+      const modalTitle = document.getElementById('previewModalLabel');
+      const modalDesc = document.getElementById('modalPreviewDesc');
+
+      modalTitle.textContent = title;
+      modalDesc.textContent = description;
+      modalImg.src = fileSrc;
+      modalImg.onerror = function () {
+        handleCertFallback(this, title.toUpperCase());
+      };
+
+      const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+      bsModal.show();
+    }
+
+    function openPaskibraModal(index) {
+      const fileName = `pas${index}.jpg`;
+      const title = currentLang === 'id'
+        ? `Sertifikat Lomba Paskibra #${index}`
+        : `Paskibra Competition Certificate #${index}`;
+      const desc = currentLang === 'id'
+        ? `Piagam penghargaan / sertifikat keikutsertaan perlombaan Paskibra ke-${index} oleh Elvaria Ribka.`
+        : `Certificate of participation and achievement in Paskibra competition #${index} by Elvaria Ribka.`;
+      openCertModal(fileName, title, desc);
+    }
+
+    function openProjectModal(type) {
+      const modalEl = document.getElementById('previewModal');
+      const modalImg = document.getElementById('modalPreviewImage');
+      const modalTitle = document.getElementById('previewModalLabel');
+      const modalDesc = document.getElementById('modalPreviewDesc');
+
+      if (type === 'kasir') {
+        modalTitle.textContent = currentLang === 'id'
+          ? 'Detail Projek: Sistem Aplikasi Kasir'
+          : 'Project Detail: Point of Sale (Cashier) System';
+        modalDesc.textContent = currentLang === 'id'
+          ? 'Sistem aplikasi kasir untuk mencatat transaksi penjualan, menghitung kembalian otomatis, memantau stok barang masuk & keluar, serta menyusun laporan penjualan secara terstruktur.'
+          : 'A cashier application system designed to record sales transactions, calculate change automatically, track product inventory, and generate structured sales reports.';
+        modalImg.src = 'kasir.jpeg';
+        modalImg.onerror = function () {
+          handleProjectFallback(this, 'kasir', 'APLIKASI KASIR');
+        };
+      } else {
+        modalTitle.textContent = currentLang === 'id'
+          ? 'Detail Projek: Perancangan & Manajemen Database'
+          : 'Project Detail: Database Design & Management';
+        modalDesc.textContent = currentLang === 'id'
+          ? 'Projek perancangan basis data relasional meliputi pembuatan Entity Relationship Diagram (ERD), normalisasi struktur tabel, manajemen relasi Primary & Foreign Key, serta query SQL untuk pengelolaan data.'
+          : 'A relational database design project covering Entity Relationship Diagrams (ERD), table normalization, Primary & Foreign Key relationships, and SQL queries for structured data management.';
+        modalImg.src = 'database.jpeg';
+        modalImg.onerror = function () {
+          handleProjectFallback(this, 'database', 'SISTEM DATABASE');
+        };
+      }
+
+      const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+      bsModal.show();
+    }
+
+    /* 3.4 Kamus & Pengalih 2 Bahasa (Indonesia [id] & English [en]) */
+    const translations = {
+      id: {
+        nav_about: "Tentang Saya",
+        nav_projects: "Projek",
+        nav_skills: "Keahlian",
+        nav_certs: "Sertifikat",
+        nav_contact: "Kontak",
+
+        hero_welcome: "Selamat Datang di Portofolio Saya",
+        hero_subtitle: "Siswi SMKN 1 Blitar • Teknik Jaringan Komputer dan Telekomunikasi (TJKT) & Paskibra",
+        hero_intro: "Menggabungkan ketelitian teknis di bidang infrastruktur jaringan dan pengembangan sistem informasi dengan kedisiplinan tinggi sebagai anggota Paskibra yang aktif berkompetisi.",
+        hero_btn_projects: "Lihat Projek",
+        hero_btn_contact: "Hubungi Saya",
+
+        about_tag: "Profil Singkat",
+        about_title: "Tentang Saya",
+        about_heading: "Siswi SMKN 1 Blitar — Jurusan TJKT & Anggota Paskibra",
+        about_p1: "Halo! Saya Elvaria Ribka, siswi aktif di SMKN 1 Blitar yang menempuh pendidikan pada kompetensi keahlian Teknik Jaringan Komputer dan Telekomunikasi (TJKT). Saya memiliki ketertarikan besar pada perancangan sistem database, pengelolaan perangkat lunak kasir, serta teknologi jaringan komputer.",
+        about_p2: "Di luar kegiatan akademik, saya juga merupakan anggota Paskibra yang aktif berlatih dan telah banyak mengikuti berbagai perlombaan baris-berbaris maupun kompetisi Paskibra. Pengalaman ini membentuk karakter saya menjadi pribadi yang disiplin, tangguh, dan mampu bekerja sama secara solid dalam tim.",
+        about_card1_title: "Akademik & Teknologi (TJKT)",
+        about_card1_desc: "Mempelajari administrasi jaringan komputer, instalasi infrastruktur telekomunikasi, pengelolaan basis data relasional, serta pembuatan aplikasi kasir terstruktur.",
+        about_card2_title: "Organisasi & Prestasi Paskibra",
+        about_card2_sub: "Aktif Mengikuti Perlombaan",
+        about_card2_desc: "Berpengalaman mengikuti berbagai kejuaraan dan perlombaan Paskibra tingkat sekolah hingga daerah, melatih kepemimpinan, fokus, dan ketahanan mental di bawah tekanan.",
+
+        proj_tag: "Karya & Implementasi",
+        proj_title: "Projek Saya",
+        proj_subtitle: "Beberapa projek sistem informasi dan pengelolaan data yang telah saya kembangkan selama menempuh pendidikan di jurusan TJKT.",
+        proj1_title: "Sistem Aplikasi Kasir",
+        proj1_desc: "Aplikasi pencatatan transaksi penjualan barang secara cepat dan akurat. Dilengkapi fitur perhitungan total otomatis, manajemen stok produk, pencetakan struk pembayaran, serta rekap laporan transaksi harian.",
+        proj2_title: "Perancangan & Manajemen Database",
+        proj2_desc: "Perancangan struktur basis data relasional (ERD & Normalisasi tabel), pengelolaan data terstruktur menggunakan perintah SQL (CRUD & Relasi antar tabel), serta menjaga integritas dan keamanan penyimpanan data.",
+        btn_detail: "Lihat Detail",
+
+        skill_tag: "Kompetensi & Karakter",
+        skill_title: "Keahlian Saya",
+        skill_subtitle: "Kombinasi kemampuan teknis dari jurusan Teknik Jaringan Komputer dan Telekomunikasi serta karakter kepemimpinan dari kegiatan Paskibra.",
+        skill_hard_title: "Keahlian Teknis (TJKT & IT)",
+        skill_hard_sub: "Kompetensi Jurusan & Pengembangan Sistem",
+        hs_1: "Administrasi & Konfigurasi Jaringan Komputer",
+        hs_2: "Perancangan & Manajemen Database (SQL)",
+        hs_3: "Pengembangan Sistem Aplikasi Kasir",
+        hs_4: "Instalasi Infrastruktur & Perangkat Telekomunikasi",
+        hs_5: "Troubleshooting Hardware & Software",
+
+        skill_soft_title: "Soft Skills & Kepemimpinan",
+        skill_soft_sub: "Dibentuk melalui Organisasi & Lomba Paskibra",
+        ss_1: "Kedisiplinan Tinggi & Tanggung Jawab",
+        ss_2: "Kerja Sama Tim & Kekompakan (Teamwork)",
+        ss_3: "Kepemimpinan & Pengambilan Keputusan",
+        ss_4: "Ketahanan Mental & Fokus dalam Kompetisi",
+        ss_5: "Manajemen Waktu & Komunikasi Efektif",
+
+        cert_tag: "Penghargaan & Pencapaian",
+        cert_title: "Sertifikat & Prestasi",
+        cert_subtitle: "Dokumentasi sertifikat kompetensi serta 11 sertifikat keikutsertaan dan prestasi perlombaan Paskibra. Klik pada gambar untuk memperbesar.",
+        cert_filter_all: "Semua Sertifikat (12)",
+        cert_filter_main: "Sertifikat Utama (1)",
+        cert_filter_paski: "Lomba Paskibra (11)",
+        cert_zoom: "Perbesar",
+        cert_main_badge: "Sertifikat Utama",
+        cert_main_title: "Sertifikat Kompetensi & Penghargaan Utama",
+        cert_main_desc: "Bukti pencapaian dan kualifikasi resmi yang diraih selama menempuh pendidikan di SMKN 1 Blitar. Menampilkan dedikasi dalam penguasaan materi kejuruan maupun kegiatan pengembangan diri.",
+        cert_view_full: "Lihat Ukuran Penuh",
+        cert_paski_heading: "Galeri Sertifikat Lomba Paskibra (11 Sertifikat)",
+
+        contact_tag: "Mari Terhubung",
+        contact_title: "Hubungi Saya",
+        contact_subtitle: "Tertarik berdiskusi seputar projek IT, jaringan komputer, atau kolaborasi kegiatan? Silakan hubungi saya melalui Instagram pribadi atau alamat email di bawah ini.",
+        contact_ig_label: "Instagram Pribadi",
+        contact_ig_cta: "Kunjungi Profil Instagram",
+        contact_email_label: "Email Resmi",
+        contact_email_cta: "Kirim Pesan Email",
+        btn_copy: "Salin",
+        btn_close: "Tutup",
+        footer_rights: "Hak Cipta Dilindungi Undang-Undang."
+      },
+      en: {
+        nav_about: "About Me",
+        nav_projects: "Projects",
+        nav_skills: "Skills",
+        nav_certs: "Certificates",
+        nav_contact: "Contact",
+
+        hero_welcome: "Welcome to My Portfolio",
+        hero_subtitle: "Student at SMKN 1 Blitar • Computer Network & Telecommunications Engineering (TJKT) & Paskibra",
+        hero_intro: "Combining technical precision in network infrastructure and information system development with high discipline as an active Paskibra competitor.",
+        hero_btn_projects: "View Projects",
+        hero_btn_contact: "Contact Me",
+
+        about_tag: "Brief Profile",
+        about_title: "About Me",
+        about_heading: "SMKN 1 Blitar Student — TJKT Major & Paskibra Member",
+        about_p1: "Hello! I am Elvaria Ribka, an active student at SMKN 1 Blitar majoring in Computer Network and Telecommunications Engineering (TJKT). I have a strong passion for database system design, point-of-sale cashier software management, and computer networking technologies.",
+        about_p2: "Beyond academics, I am also a dedicated Paskibra (Flag Hoisting Troop) member who actively trains and has participated in numerous marching and Paskibra competitions. These experiences have shaped me into a disciplined, resilient individual capable of solid teamwork.",
+        about_card1_title: "Academics & Technology (TJKT)",
+        about_card1_desc: "Focusing on computer network administration, telecommunications infrastructure setup, relational database management, and structured cashier application development.",
+        about_card2_title: "Organization & Paskibra Achievements",
+        about_card2_sub: "Active Competition Participant",
+        about_card2_desc: "Experienced in competing across various school and regional Paskibra championships, honing leadership, focus, and mental endurance under pressure.",
+
+        proj_tag: "Works & Implementation",
+        proj_title: "My Projects",
+        proj_subtitle: "Selected information system and data management projects developed during my studies in the TJKT program.",
+        proj1_title: "Point of Sale (Cashier) System",
+        proj1_desc: "A fast and accurate sales transaction recording application. Features automatic total calculation, product stock inventory management, receipt printing, and daily sales report summaries.",
+        proj2_title: "Database Design & Management",
+        proj2_desc: "Relational database architecture design (ERD & table normalization), structured data management using SQL commands (CRUD & table relationships), ensuring data integrity and security.",
+        btn_detail: "View Details",
+
+        skill_tag: "Competencies & Character",
+        skill_title: "My Skills",
+        skill_subtitle: "A blend of technical competencies from Computer Network & Telecommunications Engineering and leadership traits cultivated through Paskibra.",
+        skill_hard_title: "Technical Skills (TJKT & IT)",
+        skill_hard_sub: "Major Competencies & System Development",
+        hs_1: "Computer Network Administration & Configuration",
+        hs_2: "Database Design & Management (SQL)",
+        hs_3: "Point of Sale (Cashier) System Development",
+        hs_4: "Telecommunications Infrastructure & Device Installation",
+        hs_5: "Hardware & Software Troubleshooting",
+
+        skill_soft_title: "Soft Skills & Leadership",
+        skill_soft_sub: "Built Through Paskibra Organization & Competitions",
+        ss_1: "High Discipline & Accountability",
+        ss_2: "Teamwork & Squad Synchronization",
+        ss_3: "Leadership & Decisive Decision-Making",
+        ss_4: "Mental Resilience & Focus Under Pressure",
+        ss_5: "Time Management & Effective Communication",
+
+        cert_tag: "Honors & Achievements",
+        cert_title: "Certificates & Awards",
+        cert_subtitle: "Documentation of main competency certificate along with 11 Paskibra competition certificates. Click any image to enlarge.",
+        cert_filter_all: "All Certificates (12)",
+        cert_filter_main: "Main Certificate (1)",
+        cert_filter_paski: "Paskibra Competitions (11)",
+        cert_zoom: "Enlarge",
+        cert_main_badge: "Main Certificate",
+        cert_main_title: "Main Competency & Achievement Certificate",
+        cert_main_desc: "Official proof of accomplishment and qualification earned during studies at SMKN 1 Blitar, reflecting dedication in both vocational mastery and personal development.",
+        cert_view_full: "View Full Size",
+        cert_paski_heading: "Paskibra Competition Certificates Gallery (11 Certificates)",
+
+        contact_tag: "Let's Connect",
+        contact_title: "Get In Touch",
+        contact_subtitle: "Interested in discussing IT projects, computer networking, or event collaborations? Feel free to reach out via my personal Instagram or email below.",
+        contact_ig_label: "Personal Instagram",
+        contact_ig_cta: "Visit Instagram Profile",
+        contact_email_label: "Official Email",
+        contact_email_cta: "Send an Email",
+        btn_copy: "Copy",
+        btn_close: "Close",
+        footer_rights: "All Rights Reserved."
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.getElementById('btn-lang-id').classList.toggle('active', lang === 'id');
+      document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      renderPaskibraCertificates();
+    }
+
+    /* 3.5 Salin Alamat Email ke Clipboard + Toast Notifikasi */
+    function copyEmailToClipboard() {
+      const email = 'ribkaelvaria@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).catch(() => {});
+        }
+      }
+      document.body.removeChild(tempInput);
+
+      const toastText = document.getElementById('copyToastText');
+      toastText.textContent = currentLang === 'id'
+        ? `Email ${email} berhasil disalin!`
+        : `Email ${email} copied to clipboard!`;
+
+      const toastEl = document.getElementById('copyToast');
+      const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 3000 });
+      toast.show();
+    }
+
+    /* 3.6 Inisialisasi Saat Halaman Selesai Dimuat */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPaskibraCertificates();
+
+      const navLinks = document.querySelectorAll('.navbar-collapse .nav-link');
+      const navbarCollapse = document.getElementById('mainNavbar');
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (navbarCollapse.classList.contains('show')) {
+            bootstrap.Collapse.getOrCreateInstance(navbarCollapse).hide();
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

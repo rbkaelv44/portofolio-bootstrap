@@ -1,0 +1,443 @@
+/* ============================================================================
+FILE 2 DARI 3: style.css
+Deskripsi : Mengatur palet warna abu tua (charcoal) & putih, tipografi,
+bingkai foto profil, serta animasi kartu pada Bootstrap 5.3.
+============================================================================ */
+
+/* ----------------------------------------------------------------------------
+
+VARIABEL WARNA UTAMA (PALET ABU TUA & PUTIH)
+---------------------------------------------------------------------------- */
+:root {
+--bs-dark: #25282e;
+--bs-dark-rgb: 37, 40, 46;
+--charcoal-950: #1a1d21;
+--charcoal-900: #1f2328;
+--charcoal-800: #25282e;
+--charcoal-750: #2b3035;
+--charcoal-700: #343a40;
+--charcoal-600: #495057;
+--slate-muted: #6c757d;
+--off-white: #f4f5f7;
+--surface-white: #ffffff;
+--border-subtle: rgba(37, 40, 46, 0.12);
+}
+
+/* ----------------------------------------------------------------------------
+2. PENGATURAN DASAR HALAMAN & TIPOGRAFI
+---------------------------------------------------------------------------- /
+html {
+scroll-behavior: smooth;      / Efek gulir halus saat menu navbar diklik /
+scroll-padding-top: 76px;     / Jarak agar judul tidak tertutup navbar sticky */
+
+
+body {
+font-family: 'Inter', system-ui, -apple-system, sans-serif;
+color: var(--charcoal-800);
+background-color: var(--surface-white);
+overflow-x: hidden;           /* Mencegah scroll menyamping di HP */
+}
+
+h1, h2, h3, h4, h5, .navbar-brand, .display-font {
+font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+letter-spacing: -0.02em;
+}
+
+/* ----------------------------------------------------------------------------
+3. NAVBAR STICKY & TOMBOL PENGALIH 2 BAHASA (ID / EN)
+---------------------------------------------------------------------------- */
+.navbar-custom {
+background-color: rgba(37, 40, 46, 0.96);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+transition: all 0.3s ease;
+}
+
+.navbar-custom .navbar-brand {
+font-weight: 800;
+letter-spacing: 0.04em;
+color: #ffffff;
+}
+
+.navbar-custom .nav-link {
+color: rgba(255, 255, 255, 0.82);
+font-weight: 500;
+font-size: 0.95rem;
+padding: 0.5rem 0.9rem;
+border-radius: 0.5rem;
+transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+color: #ffffff;
+background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Wadah tombol pil bahasa ID / EN */
+.lang-switcher {
+background-color: rgba(255, 255, 255, 0.08);
+border: 1px solid rgba(255, 255, 255, 0.16);
+border-radius: 50rem;
+padding: 3px;
+display: inline-flex;
+align-items: center;
+}
+
+.lang-btn {
+border: none;
+background: transparent;
+color: rgba(255, 255, 255, 0.72);
+font-size: 0.8rem;
+font-weight: 700;
+padding: 0.3rem 0.75rem;
+border-radius: 50rem;
+transition: all 0.2s ease;
+cursor: pointer;
+}
+
+.lang-btn.active {
+background-color: #ffffff;
+color: var(--charcoal-900);
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ----------------------------------------------------------------------------
+4. HERO SECTION (LATAR ABU TUA, FOTO PROFIL pp.jpeg & SAMBUTAN)
+---------------------------------------------------------------------------- */
+.hero-section {
+background: linear-gradient(135deg, var(--charcoal-800) 0%, var(--charcoal-750) 60%, var(--charcoal-700) 100%);
+color: #ffffff;
+position: relative;
+padding-top: 5.5rem;
+padding-bottom: 5.5rem;
+border-bottom: 4px solid #ffffff;
+}
+
+/* Pola titik halus di latar belakang hero */
+.hero-pattern {
+position: absolute;
+inset: 0;
+background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+background-size: 24px 24px;
+pointer-events: none;
+}
+
+/* Bingkai dekoratif miring di belakang foto profil */
+.profile-frame {
+position: relative;
+max-width: 340px;
+margin: 0 auto;
+}
+
+.profile-frame::before {
+content: "";
+position: absolute;
+inset: -10px;
+border: 2px solid rgba(255, 255, 255, 0.25);
+border-radius: 1.75rem;
+transform: rotate(-3deg);
+transition: transform 0.35s ease;
+}
+
+.profile-frame:hover::before {
+transform: rotate(0deg);
+}
+
+.profile-img {
+position: relative;
+z-index: 1;
+width: 100%;
+aspect-ratio: 1 / 1;
+object-fit: cover;
+border-radius: 1.5rem;
+border: 5px solid #ffffff;
+background-color: var(--charcoal-600);
+box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.welcome-pill {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+background-color: rgba(255, 255, 255, 0.12);
+border: 1px solid rgba(255, 255, 255, 0.24);
+color: #ffffff;
+padding: 0.45rem 1.1rem;
+border-radius: 50rem;
+font-weight: 600;
+font-size: 0.9rem;
+letter-spacing: 0.03em;
+}
+
+/* ----------------------------------------------------------------------------
+5. JUDUL TIAP BAGIAN (SECTION TAGS & GARIS PEMBATAS)
+---------------------------------------------------------------------------- */
+.section-padding {
+padding-top: 5rem;
+padding-bottom: 5rem;
+}
+
+.section-tag {
+display: inline-block;
+font-size: 0.78rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.1em;
+padding: 0.35rem 0.85rem;
+border-radius: 50rem;
+margin-bottom: 0.75rem;
+}
+
+.tag-dark {
+background-color: rgba(52, 58, 64, 0.1);
+color: var(--charcoal-700);
+}
+
+.tag-light {
+background-color: rgba(255, 255, 255, 0.14);
+color: #ffffff;
+}
+
+.divider-bar {
+width: 56px;
+height: 4px;
+border-radius: 2px;
+margin-top: 0.75rem;
+}
+
+/* ----------------------------------------------------------------------------
+6. BAGIAN TENTANG SAYA (ABOUT CARDS)
+---------------------------------------------------------------------------- */
+.about-card {
+background-color: #ffffff;
+border: 1px solid var(--border-subtle);
+border-left: 5px solid var(--charcoal-700);
+border-radius: 1rem;
+transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 12px 28px rgba(37, 40, 46, 0.08);
+}
+
+.icon-box-dark {
+width: 52px;
+height: 52px;
+border-radius: 0.85rem;
+background-color: var(--charcoal-800);
+color: #ffffff;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-size: 1.4rem;
+flex-shrink: 0;
+}
+
+/* ----------------------------------------------------------------------------
+7. BAGIAN PROJEK SAYA (kasir.jpeg & database.jpeg)
+---------------------------------------------------------------------------- */
+.projects-section {
+background-color: var(--off-white);
+border-top: 1px solid var(--border-subtle);
+border-bottom: 1px solid var(--border-subtle);
+}
+
+.project-card {
+background-color: #ffffff;
+border: 1px solid var(--border-subtle);
+border-radius: 1.25rem;
+overflow: hidden;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+transform: translateY(-6px);
+box-shadow: 0 18px 36px rgba(37, 40, 46, 0.12);
+}
+
+.project-img-wrapper {
+position: relative;
+overflow: hidden;
+background-color: var(--charcoal-700);
+aspect-ratio: 16 / 10;
+}
+
+.project-img-wrapper img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.45s ease;
+}
+
+.project-card:hover .project-img-wrapper img {
+transform: scale(1.04);
+}
+
+/* ----------------------------------------------------------------------------
+8. BAGIAN KEAHLIAN SAYA (ABU TUA & PUTIH — TANPA PERSENTASE)
+---------------------------------------------------------------------------- */
+.skills-section {
+background-color: var(--charcoal-750);
+color: #ffffff;
+}
+
+.skill-group-card {
+background-color: #ffffff;
+color: var(--charcoal-800);
+border-radius: 1.25rem;
+border: none;
+box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+.skill-pill-item {
+display: flex;
+align-items: center;
+gap: 0.75rem;
+padding: 0.85rem 1rem;
+background-color: var(--off-white);
+border: 1px solid rgba(52, 58, 64, 0.1);
+border-radius: 0.85rem;
+font-weight: 600;
+color: var(--charcoal-800);
+transition: all 0.2s ease;
+}
+
+.skill-pill-item:hover {
+background-color: var(--charcoal-800);
+color: #ffffff;
+transform: translateX(4px);
+}
+
+.skill-pill-item:hover i {
+color: #ffffff !important;
+}
+
+/* ----------------------------------------------------------------------------
+9. BAGIAN SERTIFIKAT (FILTER, THUMBNAIL & OVERLAY PERBESAR)
+---------------------------------------------------------------------------- */
+.cert-filter-btn {
+border-radius: 50rem;
+font-weight: 600;
+padding: 0.55rem 1.25rem;
+border: 1.5px solid var(--charcoal-700);
+color: var(--charcoal-700);
+background-color: #ffffff;
+transition: all 0.2s ease;
+}
+
+.cert-filter-btn:hover,
+.cert-filter-btn.active {
+background-color: var(--charcoal-800);
+border-color: var(--charcoal-800);
+color: #ffffff;
+}
+
+.cert-card {
+background-color: #ffffff;
+border: 1px solid var(--border-subtle);
+border-radius: 1rem;
+overflow: hidden;
+cursor: pointer;
+transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.cert-card:hover {
+transform: translateY(-4px);
+border-color: var(--charcoal-700);
+box-shadow: 0 12px 24px rgba(37, 40, 46, 0.1);
+}
+
+.cert-thumb-box {
+position: relative;
+aspect-ratio: 4 / 3;
+background-color: var(--off-white);
+overflow: hidden;
+}
+
+.cert-thumb-box img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.35s ease;
+}
+
+.cert-card:hover .cert-thumb-box img {
+transform: scale(1.05);
+}
+
+.cert-zoom-overlay {
+position: absolute;
+inset: 0;
+background: rgba(31, 35, 40, 0.55);
+display: flex;
+align-items: center;
+justify-content: center;
+opacity: 0;
+transition: opacity 0.25s ease;
+}
+
+.cert-card:hover .cert-zoom-overlay {
+opacity: 1;
+}
+
+.main-cert-card {
+background: linear-gradient(180deg, #ffffff 0%, var(--off-white) 100%);
+border: 2px solid var(--charcoal-700);
+border-radius: 1.25rem;
+}
+
+/* ----------------------------------------------------------------------------
+10. BAGIAN KONTAK / FOOTER & TOMBOL KUSTOM
+---------------------------------------------------------------------------- */
+.contact-footer {
+background-color: var(--charcoal-900);
+color: #ffffff;
+}
+
+.contact-box {
+background-color: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.12);
+border-radius: 1.15rem;
+transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.contact-box:hover {
+background-color: rgba(255, 255, 255, 0.09);
+border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn-charcoal {
+background-color: var(--charcoal-800);
+border-color: var(--charcoal-800);
+color: #ffffff;
+font-weight: 600;
+border-radius: 0.75rem;
+padding: 0.65rem 1.35rem;
+transition: all 0.2s ease;
+}
+
+.btn-charcoal:hover {
+background-color: var(--charcoal-950);
+border-color: var(--charcoal-950);
+color: #ffffff;
+transform: translateY(-1px);
+}
+
+.btn-white-solid {
+background-color: #ffffff;
+border-color: #ffffff;
+color: var(--charcoal-900);
+font-weight: 700;
+border-radius: 0.75rem;
+padding: 0.7rem 1.5rem;
+transition: all 0.2s ease;
+}
+
+.btn-white-solid:hover {
+background-color: var(--off-white);
+color: var(--charcoal-950);
+transform: translateY(-2px);
+}
